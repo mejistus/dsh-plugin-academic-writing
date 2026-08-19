@@ -1,0 +1,11 @@
+# dsh-plugin-academic-writing — bundle patch layer.
+# Profile-bundle patches compose over an EMPTY entry list, so every patch
+# here is an `insert` appending composition rows. This row registers the
+# `academic_writing` model tool and the academic prompt-guidance section
+# host-wide.
+- insert:
+    - id: academic-writing
+      name: 'dsh-plugin-academic-writing'
+      config:
+        personaSection: true
+        sectionOrder: 6

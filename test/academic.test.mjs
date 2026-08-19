@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildReferenceList,
+  latexBibliography,
+  latexCode,
+  latexEquation,
+  latexTable,
   academicCheck,
   buildAbstract,
   buildOutline,
@@ -82,4 +87,64 @@ test("submissionChecklist marks done items", () => {
   assert.ok(out.includes("- [x] Ethics approval"));
   assert.ok(out.includes("- [ ] Conflict-of-interest"));
   assert.ok(out.includes("- [x] Funding sources"));
+});
+
+
+test("buildReferenceList dedupes and sorts entries (apa)", () => {
+  const refs = buildReferenceList({
+    style: "apa",
+    entries: [
+      { authors: ["Bob Smith"], year: "2020", title: "Zeta Study", kind: "journal", journal: "J. X" },
+      { authors: ["Alice Doe"], year: "2021", title: "Alpha Paper", kind: "journal", journal: "J. Y" },
+      { authors: ["Bob Smith"], year: "2020", title: "Zeta Study", kind: "journal", journal: "J. X" },
+    ],
+  });
+  assert.ok(refs.startsWith("References (apa):"));
+  assert.ok(refs.indexOf("Doe") < refs.indexOf("Smith"), "sorted by author surname");
+  assert.equal((refs.match(/J\. X/g) || []).length, 1, "deduped");
+});
+
+test("buildReferenceList renders gb7714 numbered list", () => {
+  const refs = buildReferenceList({
+    style: "gb7714",
+    entries: [
+      { authors: ["Zhang San"], year: "2024", title: "A Study", kind: "journal", journal: "J. AI", volume: "12", issue: "3", pages: "1-9" },
+      { authors: ["Li Si"], year: "2023", title: "B Study", kind: "journal", journal: "J. B" },
+    ],
+  });
+  assert.ok(refs.startsWith("References (gb7714):"));
+  assert.ok(refs.includes("1. "));
+  assert.ok(refs.includes("2. "));
+  assert.ok(refs.includes("Zhang San A Study[J]"));
+});
+
+test("latexTable renders booktabs and escapes specials", () => {
+  const out = latexTable({ columns: ["A & B", "Rate %"], rows: [["x", "50%"], ["y", "100_"]], caption: "Table 1 & more", label: "tab:one" });
+  assert.ok(out.includes("\\begin{table}"));
+  assert.ok(out.includes("\\toprule"));
+  assert.ok(out.includes("A \\& B"));
+  assert.ok(out.includes("50\\%"));
+  assert.ok(out.includes("100\\_"));
+  assert.ok(out.includes("\\caption{Table 1 \\& more}"));
+  assert.ok(out.includes("\\label{tab:one}"));
+});
+
+test("latexEquation supports inline/display/align", () => {
+  assert.equal(latexEquation({ kind: "inline", latex: "a=b" }), "$a=b$");
+  assert.ok(latexEquation({ kind: "display", latex: "a=b" }).includes("\\begin{equation}"));
+  assert.ok(latexEquation({ kind: "align", latex: "a&=b" }).includes("\\begin{align}"));
+});
+
+test("latexCode wraps a listing", () => {
+  const out = latexCode({ language: "python", code: "print(1)" });
+  assert.ok(out.includes("\\begin{lstlisting}[language=python]"));
+  assert.ok(out.includes("print(1)"));
+  assert.ok(out.includes("\\end{lstlisting}"));
+});
+
+test("latexBibliography builds bibitems", () => {
+  const out = latexBibliography({ entries: [{ authors: ["Jane Doe"], year: "2023", title: "The Book", kind: "book", publisher: "Press" }] });
+  assert.ok(out.includes("\\begin{thebibliography}"));
+  assert.ok(out.includes("\\bibitem{ref1}"));
+  assert.ok(out.includes("Jane Doe The Book[M]"));
 });

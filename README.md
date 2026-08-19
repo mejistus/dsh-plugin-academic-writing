@@ -20,6 +20,8 @@ Restart DSH. The `academic_writing` tool is registered host-wide.
 | `citation` | Reference entry formatted as **GB/T 7714**, **APA 7**, or **MLA 9** |
 | `check` | Phrasing QA on a passage (passive voice, first person, hedging, sentence length) |
 | `checklist` | Pre-submission checklist (ethics, conflict of interest, data, funding, formatting) |
+| `references` | Reference list from citation entries — deduplicated and sorted (GB/T 7714 / APA / MLA) |
+| `latex` | LaTeX snippets: booktabs table, equation (inline/display/align), code listing, thebibliography |
 
 ## Config
 
@@ -37,3 +39,8 @@ Pure logic (`lib/academic.js`) has zero DSH/Cordis imports and is unit-tested in
 ## License
 
 MIT
+
+
+## Roadmap
+
+See [ROADMAP.md](./ROADMAP.md) — next five versions (v0.2.0 – v0.6.0): reference management, structure QA, expression risk, journal adaptation, review workflow.
