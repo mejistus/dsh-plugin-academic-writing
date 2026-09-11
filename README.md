@@ -2,6 +2,10 @@
 
 An **academic writing toolkit** for [DeepSeek Harness](https://github.com/deepseek-ai/dsh) agents. The model composes the prose; the plugin supplies structure, formats, and deterministic checks.
 
+## Compatibility
+
+Tool schemas are validated against the `@deepseek-ai/dsh-tools` value-schema DSL (compiled at plugin load). 0.3.1 fixes a schema violation that made the host abort the whole profile boot on DSH ≥ 0.1.0-rc.6 with `unsupported JSON schema: schema.required is not supported by the value schema DSL`. If you installed an affected version and your DSH no longer starts, upgrade to 0.3.1 (or remove the plugin from the profile) — no data is lost.
+
 ## Install
 
 ```bash

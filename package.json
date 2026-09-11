@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-academic-writing",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Academic writing toolkit for DeepSeek Harness agents: paper outlines, title/abstract skeletons, GB/T 7714 / APA / MLA citations and reference lists, LaTeX snippets, structure checks, term glossaries, phrasing QA, and a pre-submission checklist",
   "type": "module",
   "main": "lib/index.js",
