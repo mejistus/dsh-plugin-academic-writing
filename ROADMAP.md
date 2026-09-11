@@ -35,7 +35,7 @@
 - [ ] README（en/zh）更新工具表与示例
 - [ ] vertical-toolkits profile dump-config 包含新配置
 
-## v0.3.0 — 结构体检
+## v0.3.0 ✅ 已完成 — 结构体检
 
 - `structure`：对照大纲检查正文标题层级（H1–H3）、段落字数预算、章节完整度；输出差异清单
 - `glossary`：从正文提取术语/缩写（含首现定义），生成术语表（英中对照可配）

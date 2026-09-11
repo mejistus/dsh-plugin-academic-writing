@@ -22,6 +22,8 @@ Restart DSH. The `academic_writing` tool is registered host-wide.
 | `checklist` | Pre-submission checklist (ethics, conflict of interest, data, funding, formatting) |
 | `references` | Reference list from citation entries — deduplicated and sorted (GB/T 7714 / APA / MLA) |
 | `latex` | LaTeX snippets: booktabs table, equation (inline/display/align), code listing, thebibliography |
+| `structure` | Manuscript structure check — heading levels, paragraph budget, outline coverage |
+| `glossary` | Term/abbreviation glossary with first-occurrence definitions |
 
 ## Config
 

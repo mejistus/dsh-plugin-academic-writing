@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  analyzeStructure,
+  buildGlossary,
   buildReferenceList,
   latexBibliography,
   latexCode,
@@ -147,4 +149,45 @@ test("latexBibliography builds bibitems", () => {
   assert.ok(out.includes("\\begin{thebibliography}"));
   assert.ok(out.includes("\\bibitem{ref1}"));
   assert.ok(out.includes("Jane Doe The Book[M]"));
+});
+
+
+test("analyzeStructure flags heading jumps and missing outline sections", () => {
+  const res = analyzeStructure({
+    text: "# Title\n\n### Deep jump\n\nsome text here.\n\n## Method\n\nmore text.",
+    outlineSections: ["Method", "Results"],
+  });
+  assert.equal(res.headings.length, 3);
+  assert.ok(res.issues.some((i) => /跳级/.test(i)), "heading jump flagged");
+  assert.deepEqual(res.missing, ["Results"]);
+  assert.equal(res.passed, false);
+  assert.ok(res.report.startsWith("# Structure check"));
+});
+
+test("analyzeStructure enforces paragraph word budget", () => {
+  const res = analyzeStructure({ text: "# T\n\n## A\n\n" + "x".repeat(50) + ".", wordBudget: 10 });
+  assert.ok(res.issues.some((i) => /超出预算/.test(i)));
+});
+
+test("analyzeStructure passes a clean manuscript", () => {
+  const res = analyzeStructure({ text: "# Title\n\n## Intro\n\nshort.\n\n## Method\n\nbrief.", outlineSections: ["Intro", "Method"] });
+  assert.equal(res.passed, true);
+  assert.equal(res.issues.length, 0);
+});
+
+test("buildGlossary extracts abbreviations with definitions", () => {
+  const g = buildGlossary({ text: "Large Language Model (LLM) works. The LLM is fast. Another LLM. GDPR (General Data Protection Regulation) applies." });
+  const llm = g.entries.find((e) => e.term === "LLM");
+  assert.ok(llm, "LLM found");
+  assert.equal(llm.count, 3);
+  assert.equal(llm.definition, "Large Language Model");
+  assert.ok(g.defined >= 2);
+  assert.ok(g.report.includes("| Term | Definition | Count |"));
+});
+
+test("buildGlossary respects minCount and maxTerms", () => {
+  const g = buildGlossary({ text: "OnlyOnce appears here. Twice here. Twice again.", minCount: 2, maxTerms: 5 });
+  assert.ok(g.entries.every((e) => e.count >= 2));
+  const capped = buildGlossary({ text: "AA BB CC DD EE", maxTerms: 2 });
+  assert.ok(capped.entries.length <= 2);
 });
