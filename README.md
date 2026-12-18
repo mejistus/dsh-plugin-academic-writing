@@ -2,6 +2,13 @@
 
 An **academic writing toolkit** for [DeepSeek Harness](https://github.com/deepseek-ai/dsh) agents. The model composes the prose; the plugin supplies structure, formats, and deterministic checks.
 
+> **DSH 0.3 compatibility fork.** This is a modified fork of
+> [`863683348/dsh-plugin-academic-writing`](https://github.com/863683348/dsh-plugin-academic-writing)
+> for DeepSeek Harness 0.3.0-rc.3. It widens the DSH peer requirements and
+> omits undefined top-level fields from `academic_writing` results, which DSH's
+> lossless-JSON tool output validation rejects. Original work and license:
+> upstream authors, MIT.
+
 ## Compatibility
 
 Tool schemas are validated against the `@deepseek-ai/dsh-tools` value-schema DSL at plugin load (checked against dsh-tools 0.1.0-rc.6 and 0.1.1-rc.2). Earlier releases used JSON-Schema `required` at the root of `output.schema` and closed nested objects without declared properties, which made the host abort the whole profile boot with `unsupported JSON schema: schema.required is not supported by the value schema DSL` and could reject the tool's own results. Current releases fix both; if an affected version left your DSH unable to start, remove the plugin from the profile (or upgrade) — no data is lost.

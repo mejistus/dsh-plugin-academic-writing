@@ -2,6 +2,12 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/dsh) agent 的**学术写作工具包**。模型负责行文，插件提供结构、格式与确定性检查。
 
+> **DSH 0.3 兼容性分支。** 本仓库是
+> [`863683348/dsh-plugin-academic-writing`](https://github.com/863683348/dsh-plugin-academic-writing)
+> 为 DeepSeek Harness 0.3.0-rc.3 适配的修改版：放宽了 DSH 对等依赖范围，
+> 并让 `academic_writing` 的返回值不再携带值为 undefined 的顶层字段
+> （DSH 的无损 JSON 输出校验会拒绝这种返回值）。原项目成果与许可证归上游作者所有（MIT）。
+
 ## 安装
 
 ```bash

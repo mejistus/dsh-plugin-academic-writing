@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-academic-writing",
-  "version": "0.3.2",
+  "version": "0.3.3-dsh.1",
   "description": "Academic writing toolkit for DeepSeek Harness agents: paper outlines, title/abstract skeletons, GB/T 7714 / APA / MLA citations and reference lists, LaTeX snippets, structure checks, term glossaries, phrasing QA, and a pre-submission checklist",
   "type": "module",
   "main": "lib/index.js",
@@ -42,20 +42,23 @@
       "patch": "./cordis.patch.yml"
     }
   },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-fs": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-system-prompt": "^0.1.0-rc.6",
-    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-fs": "^0.3.0-rc.3",
+    "@deepseek-ai/dsh-system-prompt": "^0.3.0-rc.3",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.3",
     "@deepseek-ai/schemastery": "^3.18.1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/863683348/dsh-plugin-academic-writing.git"
+    "url": "git+https://github.com/mejistus/dsh-plugin-academic-writing.git"
   },
-  "homepage": "https://github.com/863683348/dsh-plugin-academic-writing#readme",
+  "homepage": "https://github.com/mejistus/dsh-plugin-academic-writing#readme",
   "bugs": {
-    "url": "https://github.com/863683348/dsh-plugin-academic-writing/issues"
+    "url": "https://github.com/mejistus/dsh-plugin-academic-writing/issues"
   },
   "publishConfig": {
     "access": "public"
